@@ -18,8 +18,8 @@ class MyApp extends StatelessWidget {
         title: 'Namer App',
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepOrange),
-          home: MyHomePage(),
         ),
+        home: MyHomePage(),
       ),
     );
   }
@@ -27,6 +27,10 @@ class MyApp extends StatelessWidget {
 
 class MyAppState extends ChangeNotifier {
   var current = WordPair.random();
+  void getNext() {
+    current = WordPair.random();
+    notifyListeners();
+  }
 }
 
 class MyHomePage extends StatelessWidget {
@@ -38,7 +42,14 @@ class MyHomePage extends StatelessWidget {
       body: Column(
         children: [
           Text('A random idea:'),
-          Text('appState.current.asLowerCase'),
+          Text(appState.current.asPascalCase),
+          ElevatedButton(
+            onPressed: () {
+              appState.getNext();
+              print("button pressed!");
+            },
+            child: Text("Next"),
+          ),
         ],
       ),
     );
